@@ -1,11 +1,27 @@
 {
- "module_id" : "jnd11-prog/palletizer-102",
+  "$schema": "https://dl.viam.dev/module.schema.json",
+  "module_id": "janashelomi:palletizer-102",
   "visibility": "private",
-  "url" : "https://github.com/jnd11-prog/palletizer-102",
+  "url": "https://github.com/jnd11-prog/palletizer-102",
+  "description": "Controls a simulated robot arm that picks up boxes and stacks them on a pallet.",
+  "markdown_link": "README.md",
+  "entrypoint": "dist/main",
+  "first_run": "",
   "build": {
     "build": "./build.sh",
     "setup": "./setup.sh",
     "path": "dist/archive.tar.gz",
-    "arch": ["linux/amd64", "linux/arm64", "darwin/arm64"]
-  }
+    "arch": [
+      "linux/amd64",
+      "linux/arm64",
+      "darwin/arm64"
+    ]
+  },
+  "models": [
+    {
+      "api": "rdk:service:generic",
+      "model": "janashelomi:palletizer-102:palletizer",
+      "markdown_link": "janashelomi_palletizer-102_palletizer.md"
+    }
+  ]
 }

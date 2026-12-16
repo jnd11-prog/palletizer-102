@@ -277,7 +277,7 @@ class Palletizer(Generic, EasyResource):  # noqa: F405  (Generic comes from the 
                                 grasp.z - self.box_h / 2)
         # Descend onto the box and take it.
         await self.move_gripper(down_pose(grasp.x, grasp.y, grasp.z - GRASP_DEPTH))
-        await self.gripper.grab()
+        await self.retry("grab", lambda: self.gripper.grab())
         await self.attach_box(seq)
         # Tell the pick-station this box is taken. Once the infeed
         # is on, the next box starts down the conveyor during the
@@ -319,7 +319,7 @@ class Palletizer(Generic, EasyResource):  # noqa: F405  (Generic comes from the 
         await self.move_gripper(pose_at_slot_facing_down)
 
         # Let go of the box.
-        await self.gripper.open()
+        await self.retry("open", lambda: self.gripper.open())
 
         # Record and draw the box at its CENTER: the tip pose
         # sits on top of the box, so the center is half a box
@@ -488,6 +488,8 @@ class Palletizer(Generic, EasyResource):  # noqa: F405  (Generic comes from the 
         """
         
    
+        await self.clear_boxes()
+        self.placed = []
         await self.sequencer.do_command({"reset_cursor": True})
         if self.tray_dock is None:
             return

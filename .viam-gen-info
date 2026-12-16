@@ -1,0 +1,13 @@
+{
+  "module_name": "palletizer-102",
+  "visibility": "public",
+  "namespace": "janashelomi",
+  "language": "python",
+  "resource_type": "service",
+  "resource_subtype": "generic",
+  "model_name": "palletizer",
+  "initialize_git": false,
+  "generator_version": "0.1.0",
+  "generated_on": "2026-12-16T21:16:56.31739099Z",
+  "module_readme_link": "README.md"
+}
